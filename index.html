@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- Digital Motion demonstration website -->
+    <meta name="robots" content="noindex, nofollow" data-dm-demo>
+    <script src="dm/dm-config.js?v=e681c21d7a"></script>
+    <script src="dm/dm-demo.js?v=e681c21d7a"></script>
+    <link rel="icon" href="dm/favicon.ico" sizes="48x48" data-dm-demo>
+    <link rel="icon" href="dm/icon.png" sizes="192x192" type="image/png" data-dm-demo>
+    <link rel="apple-touch-icon" href="dm/apple-icon.png" sizes="180x180" data-dm-demo>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sukano — démo marketplace multi-vendeurs · Demo by Digital Motion</title>
+<meta name="claude:search" content="Demo multi-vendor marketplace for a fictional Moroccan shopping site called Sukano. Category sidebar, banner slider, flash sales with countdown and stock bars, official seller stores, product grid with cart, and a become-a-seller section, in the style of a large African e-commerce marketplace. Blue and yellow colours, French copy, prices in dirhams.">
+<style>
+@font-face{font-family:"Rubik";src:url(fonts/rubik-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+</style>
+<style>
+:root{color-scheme:light;--p:#0b5fc1;--p2:#08428a;--a:#ffcc00;--red:#e3262f;--ink:#1d2330;--mut:#6b7383;--line:#e5e8ee;--bg:#f1f3f6;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+:root[data-theme]{color-scheme:light}
+button{-webkit-appearance:none;appearance:none;color:inherit;background-color:transparent}
+input,select,textarea{color:inherit;-webkit-text-fill-color:currentColor}
+a:has(>div),a:has(>img),a:has(>h3){display:block}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.w{max-width:1240px;margin:0 auto;padding:0 12px}
+.card{background:var(--card);border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+button{font:inherit;cursor:pointer}
+.dm{background:#111;color:#fff;font-size:13px;text-align:center;padding:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="dm">Site de démonstration · marketplace fictive · réalisé par Digital Motion</div>
+
+<style>
+.promo{background:var(--a);text-align:center;font-weight:600;padding:8px;font-size:14px}
+.hd{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:9}
+.hd .w{display:flex;align-items:center;gap:18px;padding-block:12px;flex-wrap:wrap}
+.logo{font:700 30px/1 Rubik;color:var(--p)}.logo span{color:var(--ink)}.logo i{color:var(--a);font-style:normal}
+.srch{flex:1;display:flex;gap:8px;min-width:240px}
+.srch input{flex:1;font:16px Rubik;padding:11px 14px;border:1px solid #c9cfda;border-radius:4px}
+.srch button{background:var(--p);color:#fff;border:0;border-radius:4px;padding:0 20px;font-weight:600}
+.acts{display:flex;gap:18px;font-weight:500}
+.acts b{background:var(--a);border-radius:10px;padding:0 7px;font-size:12px;margin-left:4px}
+</style>
+<div class="promo">LIVRAISON GRATUITE dès 300 DH sur les articles éligibles · Payez à la livraison</div>
+<header class="hd"><div class="w"><a class="logo" href="#">Suk<span>ano</span><i>•</i></a><form class="srch" id="sf"><input id="q" placeholder="Chercher un produit, une marque, une boutique" aria-label="Recherche"><button>Rechercher</button></form><div class="acts"><a href="#">Compte</a><a href="#">Aide</a><a href="#" id="cartBtn">Panier<b id="cc">0</b></a></div></div></header>
+
+<style>
+.top{display:grid;grid-template-columns:220px minmax(0,1fr) 220px;gap:12px;margin-top:14px}
+.cats{padding:8px 0}
+.cats a{display:flex;gap:10px;padding:7px 16px;font-size:14px}
+.cats a:hover{color:var(--p);background:#eef4fc}
+.cats a::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--p);margin-top:6px;opacity:.6}
+.slider{position:relative;border-radius:6px;overflow:hidden;min-height:330px;background:var(--p2);color:#fff}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:100%;scrollbar-width:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:330px}
+.slide>div{padding:32px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.slide h2{font-size:clamp(26px,3vw,40px);line-height:1.05;margin:0}
+.slide .cta{align-self:start;background:var(--a);color:var(--ink);font-weight:700;padding:11px 20px;border-radius:4px}
+.dots{position:absolute;left:32px;bottom:16px;display:flex;gap:8px}
+.dots button{width:30px;height:6px;border:0;border-radius:3px;background:rgba(255,255,255,.4);padding:0}
+.dots button.on{background:var(--a)}
+.right{display:grid;gap:12px}
+.mini{padding:14px;display:flex;flex-direction:column;justify-content:center}
+.mini b{font-size:15px}.mini span{color:var(--mut);font-size:13px}
+.mini.y{background:var(--a)}
+.cats a,.acts a{flex:none}
+@media(max-width:600px){.srch{order:3;flex-basis:100%}}.mini.r{background:var(--red);color:#fff}.mini.r span{color:#ffe1e3}
+@media(max-width:960px){.top{grid-template-columns:1fr}.cats{display:flex;overflow-x:auto;padding:6px}.cats a{white-space:nowrap}.right{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.slide{grid-template-columns:1fr}.slide img{height:180px}}
+</style>
+<div class="w top">
+<nav class="card cats" aria-label="Catégories"><a href="#">Téléphones & tablettes</a><a href="#">Informatique</a><a href="#">TV & audio</a><a href="#">Électroménager</a><a href="#">Maison & cuisine</a><a href="#">Mode femme</a><a href="#">Mode homme</a><a href="#">Beauté & santé</a><a href="#">Sport & loisirs</a><a href="#">Bébé & jouets</a><a href="#">Supermarché</a><a href="#">Autres catégories</a></nav>
+<div class="slider"><div class="slides" id="slides">
+<div class="slide"><div><span>JUSQU'À -50 %</span><h2>TECH WEEK</h2><p style="margin:0">Laptops, casques et accessoires : les meilleurs prix, livrés chez vous.</p><a class="cta" href="#">J'en profite</a></div><img src="img/gadgets.jpg" alt="Casque, téléphone et ordinateur portable"></div>
+<div class="slide" style="background:#7a1b3a"><div><span>Nouvelle collection</span><h2>MODE HIVER dès 99 DH</h2><p style="margin:0">Manteaux, pulls et sacs livrés en 48 h.</p><a class="cta" href="#">Découvrir</a></div><img src="img/shopper.jpg" alt="Femme avec des sacs de shopping"></div>
+<div class="slide" style="background:#0e5a45"><div><span>Maison</span><h2>MAISON : PRIX CASSÉS</h2><p style="margin:0">Paiement en 4 fois sans frais.</p><a class="cta" href="#">Voir les offres</a></div><img src="img/sofa.jpg" alt="Canapé vert en velours"></div>
+</div><div class="dots" id="dots"></div></div>
+<div class="right"><a class="card mini y" href="#"><b>Commandez par téléphone</b><span>05 20 00 00 00 · 7j/7</span></a><a class="card mini" href="#"><b>Vendez sur Sukano</b><span>Ouvrez votre boutique en 24 h</span></a><a class="card mini r" href="#"><b>Ventes flash</b><span>Nouvelles offres chaque jour à 10 h</span></a></div>
+</div>
+
+<style>
+.blk{margin-top:16px;overflow:hidden}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;flex-wrap:wrap}
+.bh h2{margin:0;font-size:19px}
+.flash .bh{background:var(--red);color:#fff}
+.flash .bh time{font-weight:600}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(160px,1fr);gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px}
+.p{position:relative;padding:8px;border-radius:5px;scroll-snap-align:start;background:#fff;display:flex;flex-direction:column;gap:4px}
+.p:hover{box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.p .im{aspect-ratio:1;border-radius:4px;overflow:hidden;margin-bottom:4px}
+.p h3{font-size:14px;font-weight:400;margin:0;height:40px;overflow:hidden}
+.pr{font-weight:700;font-size:17px}
+.old{color:var(--mut);text-decoration:line-through;font-size:13px}
+.off{position:absolute;top:12px;right:12px;background:#fde6e7;color:var(--red);font-weight:700;font-size:13px;padding:2px 6px;border-radius:3px}
+.st{font-size:12px;color:var(--mut)}.bar{height:6px;background:#e9ecf1;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+.add{margin-top:auto;background:var(--p);color:#fff;border:0;border-radius:4px;padding:9px;font-weight:600;min-height:40px}
+.vend{font-size:12px;color:var(--p)}
+</style>
+<section class="w"><div class="card blk flash"><div class="bh"><h2>VENTES FLASH</h2><span>Temps restant : <time id="cd">05:59:59</time></span><a href="#">Tout voir ›</a></div><div class="row" id="flash"></div></div></section>
+
+<style>
+.tc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding:16px}
+.tc a{text-align:center;font-size:14px;font-weight:500}
+.tc .im{aspect-ratio:1;border-radius:50%;overflow:hidden;margin-bottom:8px;border:3px solid #eef4fc}
+@media(max-width:700px){.tc{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.shops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:16px}
+.shop{border:1px solid var(--line);border-radius:6px;padding:14px;display:flex;gap:12px;align-items:center}
+.shop i{width:46px;height:46px;border-radius:8px;display:grid;place-items:center;color:#fff;font:700 18px Rubik;font-style:normal;flex:none}
+.shop b{display:block}.shop span{font-size:13px;color:var(--mut)}
+@media(max-width:800px){.shops{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:8px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="w"><div class="card blk"><div class="bh"><h2>Top catégories</h2></div><div class="tc" id="tc"></div></div></section>
+<section class="w"><div class="card blk"><div class="bh"><h2>Boutiques officielles</h2><a href="#" style="color:var(--p)">Toutes les boutiques ›</a></div><div class="shops" id="shops"></div></div></section>
+<section class="w"><div class="card blk"><div class="bh"><h2>Top sélection pour vous</h2><span class="st">Produits et prix d'exemple</span></div><div class="grid" id="grid"></div></div></section>
+
+<style>
+.sell{margin-top:16px;background:var(--p2);color:#fff;border-radius:6px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);overflow:hidden}
+.sell>div{padding:32px}
+.sell h2{font-size:clamp(24px,3vw,34px);margin:0 0 10px;line-height:1.1}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.steps div{background:rgba(255,255,255,.1);border-radius:6px;padding:12px;font-size:14px}
+.steps b{display:block;color:var(--a);font-size:22px}
+.sell a.cta{display:inline-block;background:var(--a);color:var(--ink);font-weight:700;padding:12px 22px;border-radius:4px}
+@media(max-width:800px){.sell{grid-template-columns:1fr}.sell img{height:200px}}
+footer{background:#1d2330;color:#b8bfcc;margin-top:24px;padding-block:30px;font-size:14px}
+footer .c{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+footer h4{color:#fff;margin:0 0 8px}footer a{display:block;padding:3px 0}
+@media(max-width:700px){footer .c{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:6px;opacity:0;transition:.3s;pointer-events:none;z-index:20}
+.toast.on{opacity:1}
+@media(max-width:640px){.shops{grid-template-columns:1fr}}</style>
+<section class="w"><div class="sell"><div><h2>Vendez sur Sukano et touchez des millions de clients</h2><p style="margin:0">Créez votre boutique, publiez vos produits, on s'occupe de la livraison et du paiement à la livraison.</p><div class="steps"><div><b>1</b>Inscrivez-vous en ligne</div><div><b>2</b>Ajoutez vos produits</div><div><b>3</b>Recevez vos paiements</div></div><a class="cta" href="#">Devenir vendeur</a></div><img src="img/shop_pay.jpg" alt="Commerçante encaissant une commande"></div></section>
+<footer><div class="w c"><div><b style="color:#fff;font-size:22px">Sukano</b><p>Marketplace fictive pour démonstration. Produits, vendeurs et prix d'exemple.</p></div><div><h4>Aide</h4><a href="#">Suivre ma commande</a><a href="#">Retours</a><a href="#">Paiement à la livraison</a></div><div><h4>Vendeurs</h4><a href="#">Devenir vendeur</a><a href="#">Centre vendeur</a><a href="#">Publicité</a></div><div><h4>Sukano</h4><a href="#">À propos</a><a href="#">Conditions</a><a href="#">Contact</a></div></div><p data-dm-copy style="clear:both;margin:28px auto 0;padding:16px 20px 0;max-width:1200px;font-size:13px;line-height:1.5;text-align:center;opacity:.8;border-top:1px solid rgba(127,127,127,.25)">© 2026 Digital Motion</p></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const P=[["Casque sans fil réduction de bruit","gadgets",449,799,"TechZone",72],["Ordinateur portable 15\" 16 Go","laptop",6490,7990,"InfoMaroc",40],["Canapé 3 places velours","sofa",3290,4590,"Dar Déco",55],["Chemise coton homme","rack",149,249,"Atelier Rif",81],["Manteau femme laine","shopper",599,990,"Lalla Mode",33],["Coffret soin hammam","spa1",189,320,"Argan House",64],["Tapis de sport + élastiques","gym2",159,299,"SportPlus",48],["Sac week-end cuir","clothes_store",399,690,"Atelier Rif",27]];
+const card=(p,i,f)=>`<div class="p">${p[3]?`<span class="off">-${Math.round(100-p[2]/p[3]*100)}%</span>`:''}<div class="im"><img src="img/${p[1]}.jpg" alt=""></div><span class="vend">Vendu par ${p[4]}</span><h3>${p[0]}</h3><span class="pr">${p[2].toLocaleString('fr-FR')} DH</span><span class="old">${p[3].toLocaleString('fr-FR')} DH</span>${f?`<span class="st">${100-p[5]} restants</span><div class="bar"><i style="width:${p[5]}%"></i></div>`:''}<button class="add" data-i="${i}">Ajouter au panier</button></div>`;
+document.getElementById('flash').innerHTML=P.map((p,i)=>card(p,i,1)).join('');
+document.getElementById('grid').innerHTML=[...P,...P.slice(0,4)].map((p,i)=>card(p,i%P.length,0)).join('');
+const C=[["Téléphones","gadgets"],["Informatique","laptop"],["Maison","sofa"],["Mode","rack"],["Beauté","spa1"],["Sport","gym2"]];
+document.getElementById('tc').innerHTML=C.map(c=>`<a href="#"><div class="im"><img src="img/${c[1]}.jpg" alt=""></div>${c[0]}</a>`).join('');
+const S=[["TechZone","#0b5fc1","High-tech · 4,7/5"],["Dar Déco","#0e5a45","Maison · 4,6/5"],["Lalla Mode","#7a1b3a","Mode · 4,8/5"],["Argan House","#b86b00","Beauté · 4,9/5"]];
+document.getElementById('shops').innerHTML=S.map(s=>`<a class="shop" href="#"><i style="background:${s[1]}">${s[0][0]}</i><div><b>${s[0]}</b><span>${s[2]}</span></div></a>`).join('');
+let n=0;const cc=document.getElementById('cc'),t=document.getElementById('toast');
+document.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;n++;cc.textContent=n;t.textContent=P[b.dataset.i][0]+' ajouté au panier';t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)});
+const sl=document.getElementById('slides'),ds=document.getElementById('dots');
+ds.innerHTML=[0,1,2].map(i=>`<button aria-label="Bannière ${i+1}" data-i="${i}"></button>`).join('');
+const mark=()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);[...ds.children].forEach((d,j)=>d.classList.toggle('on',i===j))};
+ds.addEventListener('click',e=>{const i=e.target.dataset.i;if(i!=null)sl.children[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})});
+sl.addEventListener('scroll',mark);mark();
+setInterval(()=>{const i=(Math.round(sl.scrollLeft/sl.clientWidth)+1)%3;sl.scrollTo({left:i*sl.clientWidth,behavior:'smooth'})},5000);
+const end=new Date();end.setHours(23,59,59,0);const cd=document.getElementById('cd');
+const tick=()=>{let s=Math.max(0,(end-new Date())/1000|0);cd.textContent=[s/3600|0,(s/60|0)%60,s%60].map(x=>String(x).padStart(2,'0')).join(':')};tick();setInterval(tick,1000);
+document.getElementById('sf').addEventListener('submit',e=>{e.preventDefault();t.textContent='Recherche « '+document.getElementById('q').value+' » (démo)';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

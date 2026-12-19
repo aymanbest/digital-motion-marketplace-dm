@@ -1,0 +1,1 @@
+window.DM_DEMO={"id":"marketplace-dm","name":"Sukano","niche":{"en":"Marketplaces","fr":"Marketplaces multi-vendeurs","ar":"الأسواق الإلكترونية"},"whatsapp":"212644490110","home":"https://www.digital-motion.ma/{lang}/work/#demos"};
